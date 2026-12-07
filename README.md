@@ -8,7 +8,7 @@ An interactive Python tutoring application powered by **OpenAI GPT-4o-mini**, de
 
 The AI Python Tutor provides a conversational learning experience for students who are beginning to learn Python. It uses a Large Language Model (LLM) to generate educational responses based on the student's selected tutoring module.
 
-The application features a web-based interface built with Flask, HTML, CSS, and JavaScript.
+The application features a web-based interface built with Flask, HTML, CSS, and JavaScript. Students can interact with the AI through five dedicated tutoring modules designed to support different aspects of learning Python.
 
 ## ✨ Core Features
 
@@ -39,20 +39,18 @@ The application includes five tutoring modules:
 AI_Python_Tutor/
 │
 ├── app.py
-├── .env
 ├── .gitignore
+├── README.md
 │
 ├── templates/
 │   └── index.html
 │
-├── static/
-│   ├── style.css
-│   └── script.js
-│
-└── README.md
+└── static/
+    ├── style.css
+    └── script.js
 ```
 
-**Note:** The `.env` file contains the private API key and is excluded from the GitHub repository.
+**Note:** The `.env` file is created locally by each user to store their OpenAI API key. It is excluded from the GitHub repository for security reasons.
 
 ## ⚙️ Installation and Setup
 
@@ -74,29 +72,39 @@ cd AI-Python-Tutor
 python -m venv venv
 ```
 
-Activate it on Windows:
+### 4. Activate the Virtual Environment
+
+On Windows PowerShell:
 
 ```powershell
-venv\Scripts\activate
+venv\Scripts\Activate.ps1
 ```
 
-### 4. Install Dependencies
+If PowerShell blocks script execution, you can use Command Prompt instead:
+
+```cmd
+venv\Scripts\activate.bat
+```
+
+### 5. Install Dependencies
 
 ```bash
 pip install flask openai python-dotenv tiktoken
 ```
 
-### 5. Configure the OpenAI API Key
+### 6. Configure the OpenAI API Key
 
-Create a `.env` file in the project root directory and add:
+Create a file named `.env` in the project root directory and add:
 
 ```env
 OPENAI_API_KEY=your_openai_api_key_here
 ```
 
-Replace the placeholder with your own API key. Never upload this file or share your API key publicly.
+Replace the placeholder with your own OpenAI API key.
 
-### 6. Run the Application
+**Important:** Never upload your `.env` file or share your API key publicly.
+
+### 7. Run the Application
 
 ```bash
 python app.py
@@ -107,6 +115,8 @@ Open your browser and visit:
 ```text
 http://127.0.0.1:5000/
 ```
+
+The AI Python Tutor should now be running locally.
 
 ## 📊 Tokenization and Cost Analysis
 
@@ -121,21 +131,25 @@ The application includes a tokenization and cost analysis feature that displays:
 
 The project uses the `tiktoken` library to demonstrate how text is divided into tokens and calculates estimated API costs using configured model pricing assumptions.
 
+This feature helps demonstrate how LLMs process text and how API usage contributes to the overall cost of an AI-powered application.
+
 ## 🧪 Testing and Evaluation
 
 The five tutoring modules were tested using representative beginner-level Python prompts.
 
-The system was evaluated based on:
+The system was evaluated based on three criteria:
 
 1. **Correctness** – Accuracy of generated explanations and code.
 2. **Clarity** – Organization and readability of responses.
 3. **Educational Usefulness** – Ability to support student understanding and practice.
 
-The tested interactions demonstrated the intended functionality of all five modules.
+The tested interactions demonstrated the intended functionality of all five modules, including the identification of common Python errors and the generation of educational feedback.
 
 ## ⚠️ Limitations
 
 The Error Debugger analyzes submitted code using the language model. It does not currently execute Python code or independently verify that suggested corrections run successfully.
+
+The accuracy and wording of AI-generated responses may also vary depending on the submitted prompt.
 
 ## 🚀 Future Improvements
 
