@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Python Tutor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <h2>🐍 Python Tutor</h2>
+        <p class="subtitle">Your AI Learning Assistant</p>
+
+        <h3>Tutoring Modules</h3>
+
+        <button class="mode-btn active" data-mode="explain">📚 Concept Explainer</button>
+        <button class="mode-btn" data-mode="example">💻 Code Examples</button>
+        <button class="mode-btn" data-mode="debug">🔧 Error Debugger</button>
+        <button class="mode-btn" data-mode="exercise">📝 Exercise Creator</button>
+        <button class="mode-btn" data-mode="feedback">⭐ Feedback Provider</button>
+
+        <div class="sidebar-footer">
+            Learn Python step by step.
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header>
+            <h1>AI Python Tutor</h1>
+            <p>Your personal assistant for learning Python programming.</p>
+        </header>
+
+        <section class="chat-area" id="chatArea">
+
+            <div class="welcome-message">
+                <h2>Welcome to AI Python Tutor! 👋</h2>
+                <p>Choose a tutoring module and ask me anything about Python.</p>
+
+                <div class="suggestions">
+                    <button class="suggestion" data-message="Explain Python variables with an example.">
+                        Explain variables
+                    </button>
+                    <button class="suggestion" data-message="Show me an example of a for loop.">
+                        Show a for loop
+                    </button>
+                    <button class="suggestion" data-message="Give me a beginner Python exercise about lists.">
+                        Practice Python
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <div class="usage-info" id="usageInfo">
+            Token Usage: 0
+        </div>
+
+        <form id="chatForm" class="input-area">
+            <textarea
+                id="userInput"
+                placeholder="Ask me something about Python..."
+                rows="2"
+                required
+            ></textarea>
+
+            <button type="submit" id="sendBtn">Send ➤</button>
+        </form>
+
+        <p class="disclaimer">AI-generated responses may contain mistakes. Always test your code.</p>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
